@@ -1,5 +1,5 @@
 
-FROM sunmi-docker-images-registry.cn-hangzhou.cr.aliyuncs.com/public/golang:1.18.10 As builder
+FROM golang:1.26.11-bookworm AS builder
 
 ENV GOPROXY https://goproxy.cn,direct
 ENV GO111MODULE on
