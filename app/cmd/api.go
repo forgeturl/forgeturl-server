@@ -68,6 +68,11 @@ func addMiddlewares(g *gin.Engine) {
 		middleware.WithSlowThreshold(10000),
 		middleware.WithHideReqBodyLogsPath(map[string]bool{
 			"/dumplinks/exportBookmarks": true,
+			"/space/profile":             true,
+		}, true),
+		middleware.WithHideBodyLogsPath(map[string]bool{
+			"/space/profile":       true,
+			"/space/publicProfile": true,
 		}, true),
 	))
 

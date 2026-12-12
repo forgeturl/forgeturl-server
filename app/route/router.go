@@ -34,6 +34,7 @@ func Routes(router *gin.Engine) {
 
 	// Stats API - 公开接口，获取用户统计信息
 	router.GET("/stats/users", api.GetUserCount())
+	api.RegisterProfiles(router)
 	pprof.Register(router, "/debug/pprof")
 	prometheus.NewPrometheus("app", nil).Use(router)
 }

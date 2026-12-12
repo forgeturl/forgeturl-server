@@ -122,7 +122,7 @@ create_database() {
 
 #---------- Create tables ----------
 create_tables() {
-    local SQL_FILES=("user.sql" "unique_pid.sql" "page.sql" "user_page.sql")
+    local SQL_FILES=("user.sql" "unique_pid.sql" "page.sql" "user_page.sql" "public_profile.sql")
 
     for sql_file in "${SQL_FILES[@]}"; do
         local filepath="${SQL_DIR}/${sql_file}"
@@ -131,7 +131,7 @@ create_tables() {
         fi
 
         local table_name
-        table_name=$(awk '/CREATE TABLE/ {gsub(/`/,"",$3); print $3; exit}' "$filepath")
+        table_name=$(awk '/CREATE TABLE/ {n = ($3 == "IF" ? $6 : $3); gsub(/`/,"",n); print n; exit}' "$filepath")
 
         local exists
         exists=$(mysql "${MYSQL_ARGS[@]}" \

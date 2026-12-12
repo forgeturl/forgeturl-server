@@ -3,6 +3,7 @@ package dal
 import (
 	"errors"
 	"fmt"
+	"log"
 	"runtime"
 	"strconv"
 	"strings"
@@ -36,6 +37,13 @@ func Init() error {
 	db.Config.TranslateError = true
 
 	Q = query.Use(db)
+
+	// Keep existing spaces available if the profile migration needs a DBA.
+	if !db.Migrator().HasTable(&Profile{}) {
+		if err := db.Exec(profileSchema).Error; err != nil {
+			log.Printf("public_profile migration failed: %v", err)
+		}
+	}
 
 	initRedis()
 
